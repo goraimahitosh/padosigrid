@@ -1,5 +1,7 @@
 # PadosiGrid — working prototype
 
+Visit [PadosiGrid](https://padosigrid.netlify.app/) for demo.
+
 Neighbourhood flexibility for Indian DISCOMs: forecasting, load shifting, shared second-life storage and a fair "Lifeline Band", run at each distribution transformer.
 
 ## What is in this folder
