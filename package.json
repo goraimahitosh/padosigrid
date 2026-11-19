@@ -1,0 +1,15 @@
+{
+  "name": "padosigrid",
+  "version": "1.0.0",
+  "description": "PadosiGrid: neighbourhood flexibility prototype for Indian DISCOMs (Schneider Electric Grid Reliability challenge)",
+  "private": true,
+  "scripts": {
+    "backtest": "node tools_history.js",
+    "build": "node build.js",
+    "serve": "python3 -m http.server -d dist 8000"
+  },
+  "devDependencies": {
+    "chart.js": "4.4.1",
+    "leaflet": "1.9.4"
+  }
+}

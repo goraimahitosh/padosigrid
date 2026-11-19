@@ -1,0 +1,11 @@
+const PG = require('./src/engine.js');
+const M = require('./data/market.json');
+const B = PG.backtest(M);
+const t0=Date.now();
+const base = B.run('baseline'), pg = B.run('padosigrid');
+const HH = B.feeder.dts.reduce((a,d)=>a+d.hh,0);
+const sum=(r,k)=>r.monthly.reduce((a,m)=>a+m[k],0);
+const k = r => ({ outPerHHmo: sum(r,'outHH')/HH/12, lifePerHHmo: sum(r,'lifeHH')/HH/12, ens: sum(r,'ens'), curt: sum(r,'curtailed'), evt: sum(r,'servedEvt')/sum(r,'need'), saifi: sum(r,'interrupt')/HH, eve: sum(r,'eveGrid'), energy: sum(r,'energy'), thru: sum(r,'thru'), deltaH: sum(r,'deltaH'), peak: Math.max(...r.monthly.map(m=>m.peak)) });
+console.log('days',B.days,'secs',(Date.now()-t0)/1000);
+console.log('base',k(base)); console.log('pg',k(pg));
+module.exports={B,base,pg,k};

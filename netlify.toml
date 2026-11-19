@@ -1,0 +1,7 @@
+[build]
+  publish = "dist"
+
+[[headers]]
+  for = "/data/*.geojson"
+  [headers.values]
+    Content-Type = "application/geo+json; charset=utf-8"
