@@ -6,7 +6,7 @@ Neighbourhood flexibility for Indian DISCOMs: forecasting, load shifting, shared
 
 | Path | What it is |
 |---|---|
-| `dist/` | The built web app, ready for Netlify (drag the folder onto app.netlify.com/drop, or `netlify deploy --prod --dir dist`). Locally: `npm run serve` and open `http://localhost:8000`. |
+| `dist/index.html` + `dist/data/` | The built web app. Serve the `dist` folder with any static server (`python3 -m http.server -d dist`) and open `http://localhost:8000`. |
 | `src/engine.js` | Simulation and dispatch engine (15-minute steps). Used by the browser for the live view and by Node for the 365-day back-test. |
 | `src/core.js` | Live simulation controller, roles, router, shell, shared widgets. |
 | `src/map.js` | Network map: India → Andhra Pradesh → pilot feeder, drawn from GeoJSON with Leaflet. |
@@ -18,7 +18,7 @@ Neighbourhood flexibility for Indian DISCOMs: forecasting, load shifting, shared
 | `build.js` | Inlines styles and scripts into `dist/index.html` and copies the datasets. |
 | `data/` | Datasets (see below). |
 
-Build: `npm install && npm run backtest && npm run build`. `build.js` writes `dist/index.fragment.html` (the body-only page used for Claude artifacts); `dist/index.html` is the standalone version with a full `<head>` for static hosting.
+Build: `npm install chart.js@4.4.1 leaflet@1.9.4 && node tools_history.js && node build.js`
 
 ## Data
 

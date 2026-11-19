@@ -19,6 +19,6 @@ ${js}
 </script>
 `;
 fs.mkdirSync(path.join(__dirname, 'dist/data'), { recursive: true });
-fs.writeFileSync(path.join(__dirname, 'dist/index.fragment.html'), html);
+fs.writeFileSync(path.join(__dirname, 'dist/index.html'), html);
 for (const f of fs.readdirSync(path.join(__dirname, 'data'))) fs.copyFileSync(path.join(__dirname, 'data', f), path.join(__dirname, 'dist/data', f));
-console.log('dist/index.fragment.html', (html.length / 1024).toFixed(0) + ' KB');
+console.log('dist/index.html', (html.length / 1024).toFixed(0) + ' KB');
